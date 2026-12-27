@@ -1,0 +1,20 @@
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[app,notebooks,dev]"
+      - run: ruff check .
+      - run: pytest
+      - run: jupyter nbconvert --to notebook --execute --output-dir /tmp notebooks/01_peeking.ipynb notebooks/02_ride_pricing.ipynb notebooks/03_power.ipynb

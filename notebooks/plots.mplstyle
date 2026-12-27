@@ -1,0 +1,18 @@
+figure.figsize: 9, 4.5
+figure.dpi: 110
+savefig.dpi: 160
+savefig.bbox: tight
+axes.spines.top: False
+axes.spines.right: False
+axes.edgecolor: "#bbbbbb"
+axes.grid: True
+axes.axisbelow: True
+axes.titlelocation: left
+axes.titleweight: bold
+axes.labelcolor: "#666666"
+axes.prop_cycle: cycler("color", ["257de0", "f47230", "00b894"])
+grid.color: "#ececec"
+xtick.color: "#666666"
+ytick.color: "#666666"
+lines.linewidth: 2
+legend.frameon: False

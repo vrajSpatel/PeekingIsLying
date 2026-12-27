@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abkit"
+version = "0.1.0"
+description = "Small A/B testing toolkit: power, SRM, CUPED and sequential tests"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Vraj Patel" }]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pandas>=2.1"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.35", "matplotlib>=3.8"]
+notebooks = ["matplotlib>=3.8", "nbconvert", "ipykernel"]
+dev = ["pytest", "ruff", "statsmodels>=0.14"]
+
+[tool.setuptools]
+packages = ["abkit"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
